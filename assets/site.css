@@ -114,6 +114,7 @@ h1 em, h2 em { color: var(--purple); font-weight: 400; }
 .control-bar p { margin: 0; color: var(--purple-dark); font-size: .81rem; }
 .privacy-section { background: var(--purple-dark); color: #f7efe5; }
 .privacy-inner { display: grid; grid-template-columns: minmax(8rem, .6fr) minmax(0, 2.4fr); gap: 2rem; }
+.privacy-inner .section-label { flex-wrap: wrap; }
 .privacy-section .section-label { color: #d3b77f; }
 .privacy-section .section-label span:first-child { color: #a48da7; }
 .privacy-inner h2 { margin-top: 1.5rem; }
