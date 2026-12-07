@@ -2,13 +2,12 @@
 
 One-page Italian introduction to the Archival Web proposal, served as a static site at [archival-web.chillsharp.dev](https://archival-web.chillsharp.dev/).
 
-## Publish with Docker
+## Server deployment
 
-Point `archival-web.chillsharp.dev` to the host running Traefik, ensure the external `traefik-net` Docker network exists, then run:
+Point `archival-web.chillsharp.dev` to the host running Traefik and ensure the external `traefik-net` Docker network exists. From the checkout on the server, run:
 
 ```sh
-node scripts/verify-static-site.mjs
-docker compose -f docker/docker-compose.yml up -d --build
+./deploy.sh
 ```
 
-The Compose service attaches to `traefik-net` and publishes HTTPS traffic through the `websecure` entrypoint using the `letsencrypt` certificate resolver.
+The script fast-forwards the checkout to `main`, validates the site, and rebuilds and recreates its Docker Compose service. The server needs access to `origin`, Node.js, and Docker Compose.
